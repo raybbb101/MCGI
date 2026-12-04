@@ -21,7 +21,8 @@ On iPhone/iPad: Safari → Share → *Add to Home Screen*.
 - 30+ blocks with hand-drawn (code-drawn) pixel textures; glowing **Lumistone** lights up the night
 - Creative mode (unlimited blocks, flying) and Survival mode (health, fall damage, air, crafting)
 - Original creatures: **Mofu** (fluffy, friendly) and **Kagebo** (shadow slime at night)
-- Realistic clear water: refraction, sky and cloud reflections, waves, shore foam, caustics on the seabed
+- Realistic clear water: refraction, waves, shore foam, caustics on the seabed, and **true mirror reflections**:
+  trees, hills, sakura and creatures are reflected in the water, rippling with the waves (stronger at low angles, like real water)
 - **Skill slot in the hotbar**: the slot after the blocks is the Frostbind skill. Tap it to cast,
   or select it and press Place / right-click. Q also works on PC.
 - **Frostbind (ice skill)**: throw a spinning ice crystal (Q). Where it lands, ice spikes burst out of the ground
@@ -29,8 +30,10 @@ On iPhone/iPad: Safari → Share → *Add to Home Screen*.
   ice you can walk on (it's slippery!). It melts back after about 20 seconds. Enemies hit by it are frozen.
 - **Realistic sky**: soft drifting clouds lit by the sun (golden and pink at sunset, silver-edged near the sun),
   a round glowing sun, a cratered moon with a halo, twinkling stars and a faint Milky Way. Clouds also reflect in the water.
-- **Living plants**: grass, flowers and leaves sway in the wind, sunlight shines through the leaves, grass color varies
-  naturally across the land, and trees grow round, irregular canopies (some with branches) plus small bushes.
+- **Organic, realistic plants**: trees have round tapered trunks with root flares, branches that bend out to the
+  crown, and soft leafy canopies made of hand-painted leaf clusters (pines get layered needle sprays and their own
+  Pine Needles block). Grass grows as individual curved blades, flowers have stems, leaves and blooms. Everything
+  sways in the wind, sunlight glows through the leaves and grass color varies naturally across the land.
 - Day/night cycle with warm sunlight and cool shadows, sound effects, auto-save in the browser
 - Phone controls: joystick, touch look, on-screen buttons
 
