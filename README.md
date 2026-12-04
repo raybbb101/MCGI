@@ -24,6 +24,9 @@ On iPhone/iPad: Safari → Share → *Add to Home Screen*.
 - Realistic clear water: refraction, sky and cloud reflections, waves, shore foam, caustics on the seabed
 - **氷の術 (Ice skill)** — throw an ice orb (key **Q** / snowflake button). Water near the impact freezes into thin ice
   you can walk on (it's slippery!), then melts back after about 20 seconds. Enemies hit by it are frozen.
+- **紅月の刻 (Crimson Moon, world skill)** — key **R** / red-moon button. Night falls, the moon turns crimson, the sea becomes blood,
+  the world sinks into red fog with drifting embers, heartbeats and a low drone, and red-eyed カゲボウ swarm out.
+  Lasts 40 seconds, then the world returns to its normal time (25 second cooldown).
 - Day/night cycle, clouds, stars, sound effects, auto-save in the browser
 - Phone controls: joystick, touch look, on-screen buttons
 
@@ -39,6 +42,7 @@ On iPhone/iPad: Safari → Share → *Add to Home Screen*.
 | Shift | Fly down |
 | Ctrl | Sprint |
 | Q | Ice skill |
+| R | Crimson Moon (world skill) |
 | 1–9 / wheel | Choose block |
 | E | Inventory and crafting |
 | F3 | Coordinates |
