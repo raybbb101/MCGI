@@ -22,16 +22,16 @@ On iPhone/iPad: Safari → Share → *Add to Home Screen*.
 - Creative mode (unlimited blocks, flying) and Survival mode (health, fall damage, air, crafting)
 - Original creatures: **Mofu** (fluffy, friendly) and **Kagebo** (shadow slime at night)
 - Realistic clear water: refraction, sky and cloud reflections, waves, shore foam, caustics on the seabed
-- **Skills live in the hotbar**: the two slots after the blocks are skills. Tap a skill slot to cast it,
-  or select it and press Place / right-click. Q and R still work on PC.
+- **Skill slot in the hotbar**: the slot after the blocks is the Frostbind skill. Tap it to cast,
+  or select it and press Place / right-click. Q also works on PC.
 - **Frostbind (ice skill)**: throw a spinning ice crystal (Q). Where it lands, ice spikes burst out of the ground
   and shatter, frost mist drifts up, and the water freezes outward from the impact into clear, cracked, sparkling
   ice you can walk on (it's slippery!). It melts back after about 20 seconds. Enemies hit by it are frozen.
-- **Crimson Moon (world skill)**: R. Night falls under a huge cratered blood moon with a red halo. The sea turns into
-  thick, slow, glossy blood, blood rain falls, red mist creeps along the ground, the screen pulses with your heartbeat,
-  and wind howls over a low drone while red-eyed Kagebo swarm out. Lasts 40 seconds, then time returns to normal
-  (25 second cooldown).
-- Day/night cycle, clouds, stars, sound effects, auto-save in the browser
+- **Realistic sky**: soft drifting clouds lit by the sun (golden and pink at sunset, silver-edged near the sun),
+  a round glowing sun, a cratered moon with a halo, twinkling stars and a faint Milky Way. Clouds also reflect in the water.
+- **Living plants**: grass, flowers and leaves sway in the wind, sunlight shines through the leaves, grass color varies
+  naturally across the land, and trees grow round, irregular canopies (some with branches) plus small bushes.
+- Day/night cycle with warm sunlight and cool shadows, sound effects, auto-save in the browser
 - Phone controls: joystick, touch look, on-screen buttons
 
 ## Controls (PC)
@@ -46,8 +46,7 @@ On iPhone/iPad: Safari → Share → *Add to Home Screen*.
 | Shift | Fly down |
 | Ctrl | Sprint |
 | Q | Frostbind (ice skill) |
-| R | Crimson Moon (world skill) |
-| 1–9 / wheel | Choose a hotbar slot (the wheel also reaches the skills) |
+| 1–9 / wheel | Choose a hotbar slot (the wheel also reaches the skill) |
 | E | Inventory and crafting |
 | F3 | Coordinates |
 | Esc | Menu |
