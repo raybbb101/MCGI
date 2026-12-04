@@ -1,6 +1,6 @@
-# ハコニワ (Hakoniwa)
+# Hakoniwa
 
-ほって、つんで、きみだけの箱庭をつくろう。
+Dig, stack, and build a little world all your own.
 An original voxel sandbox game that runs in the browser — no install, no build step.
 
 **▶ Play:** https://raybbb101.github.io/MCGI/
@@ -8,8 +8,8 @@ An original voxel sandbox game that runs in the browser — no install, no build
 ## Play fullscreen / install from Chrome
 
 1. Open the link above in Chrome (PC or Android).
-2. Press **「全画面にする」** on the title screen, or **F11** on a PC.
-3. To install it as an app: press **「アプリとしてインストール」** on the title screen,
+2. Press **Fullscreen** on the title screen, or **F11** on a PC.
+3. To install it as an app: press **Install as app** on the title screen,
    or use Chrome's install icon in the address bar (⋮ menu → *Install app* / *Add to Home screen*).
    The installed app opens fullscreen and also works offline after the first visit.
 
@@ -18,15 +18,19 @@ On iPhone/iPad: Safari → Share → *Add to Home Screen*.
 ## Features
 
 - Endless worlds made from a seed: grassland, forest, desert, snowfield, sakura hills, beaches, mountains, caves and ores
-- 30+ blocks with hand-drawn (code-drawn) pixel textures; glowing **ひかり石** lights up the night
+- 30+ blocks with hand-drawn (code-drawn) pixel textures; glowing **Lumistone** lights up the night
 - Creative mode (unlimited blocks, flying) and Survival mode (health, fall damage, air, crafting)
-- Original creatures: **モフ** (fluffy, friendly) and **カゲボウ** (shadow slime at night)
+- Original creatures: **Mofu** (fluffy, friendly) and **Kagebo** (shadow slime at night)
 - Realistic clear water: refraction, sky and cloud reflections, waves, shore foam, caustics on the seabed
-- **氷の術 (Ice skill)** — throw an ice orb (key **Q** / snowflake button). Water near the impact freezes into thin ice
-  you can walk on (it's slippery!), then melts back after about 20 seconds. Enemies hit by it are frozen.
-- **紅月の刻 (Crimson Moon, world skill)** — key **R** / red-moon button. Night falls, the moon turns crimson, the sea becomes blood,
-  the world sinks into red fog with drifting embers, heartbeats and a low drone, and red-eyed カゲボウ swarm out.
-  Lasts 40 seconds, then the world returns to its normal time (25 second cooldown).
+- **Skills live in the hotbar**: the two slots after the blocks are skills. Tap a skill slot to cast it,
+  or select it and press Place / right-click. Q and R still work on PC.
+- **Frostbind (ice skill)**: throw a spinning ice crystal (Q). Where it lands, ice spikes burst out of the ground
+  and shatter, frost mist drifts up, and the water freezes outward from the impact into clear, cracked, sparkling
+  ice you can walk on (it's slippery!). It melts back after about 20 seconds. Enemies hit by it are frozen.
+- **Crimson Moon (world skill)**: R. Night falls under a huge cratered blood moon with a red halo. The sea turns into
+  thick, slow, glossy blood, blood rain falls, red mist creeps along the ground, the screen pulses with your heartbeat,
+  and wind howls over a low drone while red-eyed Kagebo swarm out. Lasts 40 seconds, then time returns to normal
+  (25 second cooldown).
 - Day/night cycle, clouds, stars, sound effects, auto-save in the browser
 - Phone controls: joystick, touch look, on-screen buttons
 
@@ -37,13 +41,13 @@ On iPhone/iPad: Safari → Share → *Add to Home Screen*.
 | WASD | Move |
 | Mouse | Look |
 | Left click | Break / hit |
-| Right click | Place |
+| Right click | Place / cast the selected skill |
 | Space | Jump (double-tap to fly in Creative) |
 | Shift | Fly down |
 | Ctrl | Sprint |
-| Q | Ice skill |
+| Q | Frostbind (ice skill) |
 | R | Crimson Moon (world skill) |
-| 1–9 / wheel | Choose block |
+| 1–9 / wheel | Choose a hotbar slot (the wheel also reaches the skills) |
 | E | Inventory and crafting |
 | F3 | Coordinates |
 | Esc | Menu |
