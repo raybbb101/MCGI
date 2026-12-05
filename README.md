@@ -22,6 +22,10 @@ On iPhone/iPad: Safari → Share → *Add to Home Screen*.
 - **Diamond-clear glass**: almost perfectly transparent, with cut, bevelled edges that catch the light, rainbow
   sparkles and dispersion (like a gem), sky reflections and sun glints. The sea and water stay visible through it,
   and there are no lines between neighbouring glass blocks
+- **Diamond Glass** (new block): cut like a round brilliant diamond on every face (an octagonal table, star, kite and
+  girdle facets). It bends the view like a real diamond (refractive index 2.42), splits light into rainbow "fire"
+  (dispersion 0.044), sends light back out as white "brilliance", and its facets flash bright and dark
+  ("scintillation") as you move, with sparkles in sun and moonlight. Craft: 4 Glass + 1 Lumistone → 2 Diamond Glass
 - Creative mode (unlimited blocks, flying) and Survival mode (health, fall damage, air, crafting)
 - Original creatures: **Mofu** (fluffy, friendly) and **Kagebo** (shadow slime at night)
 - Realistic clear water: refraction, waves, shore foam, caustics on the seabed, and **true mirror reflections**:
@@ -33,7 +37,7 @@ On iPhone/iPad: Safari → Share → *Add to Home Screen*.
 - **Frostbind (ice skill)**: throw a spinning ice crystal (Q). Where it lands, ice spikes burst out of the ground
   and shatter, frost mist drifts up, and the water freezes outward from the impact into clear, cracked, sparkling
   ice you can walk on (it's slippery!). It melts back after about 20 seconds. Enemies hit by it are frozen.
-- **Realistic sky**: soft drifting clouds lit by the sun (golden and pink at sunset, silver-edged near the sun),
+- **Realistic sky**: soft clouds that drift across the sky with the wind, lit by the sun (golden and pink at sunset, silver-edged near the sun),
   a round glowing sun, a cratered moon with a halo, twinkling stars and a faint Milky Way. Clouds also reflect in the water.
 - Day/night cycle with warm sunlight and cool shadows, sound effects, auto-save in the browser
 - Phone controls: joystick, touch look, on-screen buttons
