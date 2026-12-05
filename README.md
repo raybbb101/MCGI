@@ -22,10 +22,11 @@ On iPhone/iPad: Safari → Share → *Add to Home Screen*.
 - **Diamond-clear glass**: almost perfectly transparent, with cut, bevelled edges that catch the light, rainbow
   sparkles and dispersion (like a gem), sky reflections and sun glints. The sea and water stay visible through it,
   and there are no lines between neighbouring glass blocks
-- **Diamond Glass** (new block): cut like a round brilliant diamond on every face (an octagonal table, star, kite and
-  girdle facets). It bends the view like a real diamond (refractive index 2.42), splits light into rainbow "fire"
-  (dispersion 0.044), sends light back out as white "brilliance", and its facets flash bright and dark
-  ("scintillation") as you move, with sparkles in sun and moonlight. Craft: 4 Glass + 1 Lumistone → 2 Diamond Glass
+- **Diamond Glass** (new block): a flawless, polished crystal block, even clearer than glass, that catches the light
+  like a diamond. Light is traced through the block colour by colour: it bends strongly on the way in (refractive
+  index about 2), bounces off the mirror-like inner walls (total internal reflection) and splits into rainbow fire
+  at the edges. Tiny sparkles that seem to sit inside the crystal flash in rainbow colours in sun and moonlight.
+  Craft: 4 Glass + 1 Lumistone → 2 Diamond Glass
 - Creative mode (unlimited blocks, flying) and Survival mode (health, fall damage, air, crafting)
 - Original creatures: **Mofu** (fluffy, friendly) and **Kagebo** (shadow slime at night)
 - Realistic clear water: refraction, waves, shore foam, caustics on the seabed, and **true mirror reflections**:

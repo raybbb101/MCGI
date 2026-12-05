@@ -321,9 +321,8 @@ function hiSlot(n,B,wy=true){const i=hsN++,X=(i%10)*96+16,Y=512+((i/10)|0)*96+16
   HS[n]=[X/AT,Y/AT,(X+64)/AT,(Y+64)/AT];}
 {const V=vor(3,131);hiSlot('ice',PX((x,y)=>{const[d1,d2]=V(x,y);let c=mx3([128,186,228],[198,230,250],fbm2(x,y,3,4,133));c=mx3(c,[236,248,255],smooth(1.2,0,d2-d1)*.65);return vn2(x,y,64,64,135)>.95?[242,250,255]:c;}));}
 hiSlot('frost',PX((x,y)=>{const f=Math.abs(Math.sin((x+y*.5)*.4+fbm2(x,y,4,3,221)*6));return[214+30*f,236+16*f,252,255];}));
-hiSlot('dglass',PX((x,y)=>{const cx=(x-31.5)/64,cy=(y-31.5)/64,a=Math.atan2(cy,cx),d=Math.max(Math.abs(cx),Math.abs(cy),(Math.abs(cx)+Math.abs(cy))*.7071),
-  ring=d<.16?0:d<.27?1:d<.38?2:3,ns=ring<3?8:16,off=ring===1?.5:0,k=Math.floor(a/6.2832*ns-off+.5),hh=ph(ring*37+((k%ns)+ns)%ns,3,77),e=Math.min(x,y,63-x,63-y);
-  if(e<2)return[236,246,255,235];const b=hh<.3?120:hh<.75?200:250,t=hh>.9?[255,210,240]:hh>.82?[200,240,255]:[b,b+6,b+12];return[t[0],t[1],t[2],ring?190:150];}));
+hiSlot('dglass',PX((x,y)=>{const e=Math.min(x,y,63-x,63-y),d=x-y,s=Math.abs(d-10)<2.5||Math.abs(d+18)<1.2,h=(x+y*.7)/64;
+  if(e<2)return[246,252,255,240];if(s){const t=.5+.5*Math.cos(6.2832*h*1.5);return[230+25*t,236,255-25*t,170];}return[226,240,255,45];}));
 hiSlot('glass',PX((x,y)=>{const e=Math.min(x,y,63-x,63-y),s=Math.abs(x-y-14)<3||Math.abs(x-y-24)<1.5;return e<2?[170,214,206,220]:s?[255,255,255,120]:[214,238,246,40];}));
 /* every tile index → its texture rectangle (realistic slots, bark and foliage replace the old 16px art) */
 const UVR=[];for(let i=0;i<tN;i++){const ox=(i&15)*16,oy=(i>>4)*16;UVR[i]=[(ox+.02)/AT,(oy+.02)/AT,(ox+15.98)/AT,(oy+15.98)/AT];}
@@ -582,7 +581,7 @@ void main(){vec3 d=normalize(uF+vP.x*uT.x*uR+vP.y*uT.y*uU);float y=d.y;vec3 c=sk
 
 const pW=prog(`layout(location=0) in vec3 aP;layout(location=2) in float aS;layout(location=4) in float aX;uniform mat4 uVP;uniform float uTime;out vec3 vW;out float vI;out float vG;out float vM;out float vDm;
 void main(){vI=step(1.5,aS)*(1.-step(3.5,aS));vG=step(3.5,aS)*(1.-step(5.5,aS));vDm=step(5.5,aS);vM=-aX-1.;vec3 p=aP;if(abs(fract(p.y)-.88)<.01)p.y+=(sin(p.x*.9+uTime*1.3)*.5+sin(p.z*1.1-uTime*1.1)*.4+sin((p.x+p.z)*1.7+uTime*1.9)*.25)*.03;vW=p;gl_Position=uVP*vec4(p,1.);}`,
-`uniform vec3 uCam,uFog;uniform float uTime,uDay,uUnder;uniform vec2 uRes,uNF,uFogR;uniform sampler2D uScene,uDepth,uRefl;uniform float uRef,uWL;
+`uniform vec3 uCam,uFog;uniform float uTime,uDay,uUnder;uniform vec2 uRes,uNF,uFogR;uniform sampler2D uScene,uDepth,uRefl;uniform float uRef,uWL;uniform mat4 uVP;
 ${SKYLIB}
 in vec3 vW;in float vI;in float vG;in float vM;in float vDm;out vec4 o;
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -597,38 +596,46 @@ void main(){
  float dist=length(uCam-vW);float day=smoothstep(-.12,.12,uSun.y),dl=.12+.88*uDay;
  vec2 uv=gl_FragCoord.xy/uRes;float wz=lin(gl_FragCoord.z);vec3 col;
  if(vDm>.5){
-  // Diamond Glass: a round-brilliant facet pattern on every face. Refractive index 2.42 bends the view hard,
-  // dispersion 0.044 splits it into rainbow "fire", light bounced off the pavilion comes back as "brilliance",
-  // and facets flash bright and dark ("scintillation") as you move.
+  // Diamond Glass: a flawless, polished crystal cube with a diamond-like refractive index (~2).
+  // Each colour is traced through the cube separately: it bends on the way in, bounces off the inner walls by
+  // total internal reflection, and bends again on the way out. Red, green and blue bend by different amounts,
+  // which gives the rainbow "fire"; the mirror-like inner walls give the sparkle and brilliance.
   vec2 q=abs(gn.x)>.5?vW.zy:abs(gn.y)>.5?vW.xz:vW.xy,f=fract(q);int M=int(vM+.5);
   vec3 ta=abs(gn.x)>.5?vec3(0.,0.,1.):vec3(1.,0.,0.),tb=abs(gn.y)>.5?vec3(0.,0.,1.):vec3(0.,1.,0.);
   float e0=(M&1)!=0?f.x:9.,e1=(M&2)!=0?1.-f.x:9.,e2=(M&4)!=0?f.y:9.,e3=(M&8)!=0?1.-f.y:9.,ed=min(min(e0,e1),min(e2,e3)),aa=fwidth(q.x)+fwidth(q.y)+.001;
-  vec2 c=f-.5;float an=atan(c.y,c.x),d8=max(max(abs(c.x),abs(c.y)),(abs(c.x)+abs(c.y))*.7071);
-  float ring=d8<.16?0.:d8<.27?1.:d8<.38?2.:3.,ns=ring>2.5?16.:8.,off=ring==1.?.5:0.,k=floor(an/6.2832*ns-off+.5),ang=(k+off)/ns*6.2832;
-  float tilt=ring==0.?0.:ring==1.?.32:ring==2.?.55:.8;
-  vec3 rd=ta*cos(ang)+tb*sin(ang),n=normalize(gn+rd*tilt);
-  float bw=.06,b0=1.-smoothstep(bw-aa,bw+aa,e0),b1=1.-smoothstep(bw-aa,bw+aa,e1),b2=1.-smoothstep(bw-aa,bw+aa,e2),b3=1.-smoothstep(bw-aa,bw+aa,e3),gird=max(max(b0,b1),max(b2,b3));
-  n=normalize(mix(n,normalize(gn+(ta*(b1-b0)+tb*(b3-b2))*1.1),gird));
-  float fid=ring*37.+mod(k,ns)+1.+gird*200.,fh=h2(vec2(fid,dot(floor(vW-gn*.5),vec3(1.,57.,113.))));
-  float cv=max(dot(n,v),0.);vec3 ri=refract(-v,n,.413),dev=ri+v;
-  vec3 dpx=dFdx(vW),dpy=dFdy(vW);mat2 A=mat2(dot(dpx,ta),dot(dpx,tb),dot(dpy,ta),dot(dpy,tb));
-  vec2 pix=abs(determinant(A))>1e-9?inverse(A)*vec2(dot(dev,ta),dot(dev,tb))*(.45+ring*.22):vec2(0.);pix=clamp(pix,-150.,150.);
-  vec2 o1=pix/uRes+(vec2(h2(vec2(fid,3.)),h2(vec2(fid,7.)))-.5)*.035/(1.+dist*.05);
-  if(lin(texture(uDepth,clamp(uv+o1,.001,.999)).r)<wz)o1=vec2(0.);
-  vec3 sc=vec3(texture(uScene,clamp(uv+o1*.76,.001,.999)).r,texture(uScene,clamp(uv+o1,.001,.999)).g,texture(uScene,clamp(uv+o1*1.32,.001,.999)).b);
-  float tbl=step(.5,ring);vec3 Nb=normalize(-gn-rd*.86),ob=reflect(ri,Nb);ob.y=abs(ob.y)*.75+.25;ob=normalize(ob);
-  vec3 bril=vec3(skyB(normalize(ob+ta*.05)).r,skyB(ob).g,skyB(normalize(ob-ta*.05)).b);bril=mix(bril,vec3(dot(bril,vec3(.33))),.65)*1.35;
-  float mos=fh<.25?.5:fh<.72?.95:1.2;
-  vec3 r=reflect(-v,n);float F=.17+.83*pow(1.-cv,5.);
-  col=mix(mix(sc*vec3(.97,.985,1.),bril,.38)*mos,sky(r),F);
-  vec3 rb=.5+.5*cos(6.2832*(fh*2.+dot(v,ta+tb)*2.+vec3(0.,.33,.67)));
-  float tw=.75+.25*sin(uTime*2.3+fh*40.);
-  col+=rb*(pow(max(dot(ob,uSun),0.),24.)*2.*day+pow(max(dot(ob,-uSun),0.),30.)*.7*uNight)*tw*(.2+.8*tbl);
-  col+=sunC()*pow(max(dot(r,uSun),0.),260.)*8.*day+vec3(.8,.85,1.)*pow(max(dot(r,-uSun),0.),260.)*2.*uNight;
-  float edge=clamp(fwidth(fid)*4.,0.,1.);col=mix(col,col*1.35+vec3(.06,.07,.08)*dl,edge*.55);
-  col+=vec3(.95,1.,1.)*(1.-smoothstep(0.,aa*1.4,ed))*.45*dl;
-  vec2 sg=floor(q*20.);float sp=h2(sg+fid);vec3 sn=normalize(n+vec3(h2(sg+1.7)-.5,h2(sg+3.1)-.5,h2(sg+5.3)-.5)*.6),sr=reflect(-v,sn);
-  col+=step(.85,sp)*(.4+.6*rb)*(pow(max(dot(sr,uSun),0.),160.)*6.*day+pow(max(dot(sr,-uSun),0.),160.)*2.*uNight)/(1.+dist*.05);
+  float bw=.05,b0=1.-smoothstep(bw-aa,bw+aa,e0),b1=1.-smoothstep(bw-aa,bw+aa,e1),b2=1.-smoothstep(bw-aa,bw+aa,e2),b3=1.-smoothstep(bw-aa,bw+aa,e3);
+  vec3 n=normalize(gn+(ta*(b1-b0)+tb*(b3-b2))*.9);float bev=max(max(b0,b1),max(b2,b3));
+  float bgd=clamp(lin(texture(uDepth,uv).r)-wz,.8,60.);
+  vec3 r=reflect(-v,n);float cv=max(dot(n,v),0.),F=.11+.89*pow(1.-cv,5.);
+  vec3 trans=vec3(0.),fire=vec3(0.);
+  for(int ch=0;ch<3;ch++){
+   float eta=2.+(ch==0?-.1:ch==1?0.:.13)*(1.+2.5*bev);
+   vec3 t=refract(-v,n,1./eta),p=vec3(f,0.),d=vec3(dot(t,ta),dot(t,tb),dot(t,-gn)),O=vW-gn*.5,D=-v;float att=1.;
+   for(int k=0;k<5;k++){
+    float sb=d.z>0.?(1.-p.z)/d.z:d.z<0.?-p.z/d.z:1e9,su=1e9,sw=1e9;
+    if(d.x>0.&&(M&2)!=0)su=(1.-p.x)/d.x;if(d.x<0.&&(M&1)!=0)su=-p.x/d.x;
+    if(d.y>0.&&(M&8)!=0)sw=(1.-p.y)/d.y;if(d.y<0.&&(M&4)!=0)sw=-p.y/d.y;
+    float st=min(sb,min(su,sw));p+=d*st;
+    vec3 N=st==sb?vec3(0.,0.,sign(d.z)):st==su?vec3(sign(d.x),0.,0.):vec3(0.,sign(d.y),0.);
+    float c=dot(d,N);
+    if(eta*eta*(1.-c*c)>1.){d=reflect(d,N);att*=.98;continue;}
+    vec3 lo=refract(d,-N,eta);
+    O=vW+ta*(p.x-f.x)+tb*(p.y-f.y)-gn*p.z;D=normalize(ta*lo.x+tb*lo.y-gn*lo.z);break;}
+   vec4 cq=uVP*vec4(O+D*bgd,1.);vec2 uq=cq.xy/cq.w*.5+.5;vec3 smp;
+   if(cq.w>0.&&dot(D,v)<.1&&all(greaterThan(uq,vec2(.001)))&&all(lessThan(uq,vec2(.999))))smp=lin(texture(uDepth,uq).r)<wz?texture(uScene,uv).rgb:texture(uScene,uq).rgb;
+   else smp=sky(D)*1.1;
+   trans[ch]=smp[ch]*att;
+   fire[ch]=(pow(max(dot(D,uSun),0.),180.)*7.+pow(max(dot(D,uSun),0.),24.)*.6)*day+pow(max(dot(D,-uSun),0.),180.)*2.*uNight;}
+  col=mix(trans*vec3(.985,.995,1.),sky(r),F)+fire;
+  col+=sunC()*pow(max(dot(r,uSun),0.),700.)*7.*day+vec3(.8,.85,1.)*pow(max(dot(r,-uSun),0.),500.)*2.*uNight;
+  col+=vec3(.95,1.,1.)*(1.-smoothstep(0.,aa*1.3,ed))*.4*dl;
+  // sparkles: tiny bright points that seem to sit inside the crystal (parallax) and flash in rainbow colours as you move
+  float tw=.6+.4*sin(uTime*3.1+dot(vW,vec3(7.,3.,5.)));
+  for(int L=0;L<2;L++){float dep=.3+.4*float(L);vec2 q2=q+vec2(dot(-v,ta),dot(-v,tb))*dep/max(cv,.35);
+   vec2 sg=floor(q2*(10.+6.*float(L)));float sp=h2(sg+17.*float(L));vec2 fc=fract(q2*(10.+6.*float(L)))-.5;
+   vec3 sn=normalize(n+vec3(h2(sg+1.7)-.5,h2(sg+3.1)-.5,h2(sg+5.3)-.5)*1.4),sr=reflect(-v,sn);vec3 rb=.5+.5*cos(6.2832*(sp*5.+dot(v,ta)+vec3(0.,.33,.67)));
+   float star=smoothstep(.22,0.,length(fc))+smoothstep(.06,0.,min(abs(fc.x),abs(fc.y)))*smoothstep(.45,0.,length(fc))*.6;
+   col+=step(.86,sp)*star*(.3+.7*rb)*((pow(max(dot(sr,uSun),0.),14.)*3.+.35)*day*tw+(pow(max(dot(sr,-uSun),0.),20.)*1.5+.15)*uNight)/(1.+dist*.08);}
  }else if(vG>.5){
   vec2 q=abs(gn.x)>.5?vW.zy:abs(gn.y)>.5?vW.xz:vW.xy,f=fract(q);int M=int(vM+.5);
   vec3 ta=abs(gn.x)>.5?vec3(0.,0.,1.):vec3(1.,0.,0.),tb=abs(gn.y)>.5?vec3(0.,0.,1.):vec3(0.,1.,0.);
