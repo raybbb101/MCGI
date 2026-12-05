@@ -18,15 +18,16 @@ On iPhone/iPad: Safari → Share → *Add to Home Screen*.
 ## Features
 
 - Endless worlds made from a seed: grassland, forest, desert, snowfield, sakura hills, beaches, mountains, caves and ores
-- 30+ blocks with **realistic high-resolution textures** (all generated in code): weathered stone, rounded cobbles,
-  real brick and mortar, wood grain with knots and nails, pebbly soil, rippled sand, woven cloth, brushed iron, bookshelves.
-  Surfaces catch the sunlight with subtle relief (bump lighting). Glowing **Lumistone** lights up the night
-- **Real glass**: almost perfectly clear, with soft sky reflections, a faint green tint on the outer edges, sun glints,
-  and no lines between neighbouring glass blocks
+- 30+ blocks with hand-drawn (code-drawn) pixel textures; glowing **Lumistone** lights up the night
+- **Diamond-clear glass**: almost perfectly transparent, with cut, bevelled edges that catch the light, rainbow
+  sparkles and dispersion (like a gem), sky reflections and sun glints. The sea and water stay visible through it,
+  and there are no lines between neighbouring glass blocks
 - Creative mode (unlimited blocks, flying) and Survival mode (health, fall damage, air, crafting)
 - Original creatures: **Mofu** (fluffy, friendly) and **Kagebo** (shadow slime at night)
 - Realistic clear water: refraction, waves, shore foam, caustics on the seabed, and **true mirror reflections**:
   trees, hills, sakura and creatures are reflected in the water, rippling with the waves (stronger at low angles, like real water)
+- **Flowing water**: dig a hole or channel next to the sea and the water pours in and spreads into every open
+  space below sea level, filling pits and tunnels step by step
 - **Skill slot in the hotbar**: the slot after the blocks is the Frostbind skill. Tap it to cast,
   or select it and press Place / right-click. Q also works on PC.
 - **Frostbind (ice skill)**: throw a spinning ice crystal (Q). Where it lands, ice spikes burst out of the ground
@@ -34,12 +35,6 @@ On iPhone/iPad: Safari → Share → *Add to Home Screen*.
   ice you can walk on (it's slippery!). It melts back after about 20 seconds. Enemies hit by it are frozen.
 - **Realistic sky**: soft drifting clouds lit by the sun (golden and pink at sunset, silver-edged near the sun),
   a round glowing sun, a cratered moon with a halo, twinkling stars and a faint Milky Way. Clouds also reflect in the water.
-- **Organic, realistic plants**: oaks grow several real branches, each ending in its own leafy cluster, so every
-  crown has a natural, uneven shape with bright sunlit tops and shady insides. New **birch** trees with white bark.
-  Trunks are round and tapered with root flares, and branches bend out to the
-  crown, and soft leafy canopies made of hand-painted leaf clusters (pines get layered needle sprays and their own
-  Pine Needles block). Grass grows as individual curved blades, flowers have stems, leaves and blooms. Everything
-  sways in the wind, sunlight glows through the leaves and grass color varies naturally across the land.
 - Day/night cycle with warm sunlight and cool shadows, sound effects, auto-save in the browser
 - Phone controls: joystick, touch look, on-screen buttons
 

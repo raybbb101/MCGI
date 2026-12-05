@@ -1,5 +1,5 @@
 // ハコニワ service worker: network first, cache as fallback so the game also opens offline.
-const CACHE = 'hakoniwa-v6';
+const CACHE = 'hakoniwa-v7';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
